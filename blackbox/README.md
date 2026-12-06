@@ -27,7 +27,7 @@ OCI manifest for `blackbox`.
 
 |Name|Type|Version|
 |:---|:---|:---|
-|[blackbox-exporter](https://quay.io/repository/prometheus/blackbox-exporter)|Container|`0.29.0`|
+|[blackbox-exporter](https://quay.io/repository/prometheus/blackbox-exporter)|Container|`0.30.0`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.0.0`|
 
 ## Deployment
