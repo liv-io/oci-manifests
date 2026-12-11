@@ -28,7 +28,7 @@ OCI manifest for `prometheus`.
 
 |Name|Type|Version|
 |:---|:---|:---|
-|[prometheus](https://quay.io/prometheus/prometheus)|Container|`3.15.0`|
+|[prometheus](https://quay.io/prometheus/prometheus)|Container|`3.17.0`|
 |[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.37`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.0.0`|
 
