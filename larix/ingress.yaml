@@ -1,26 +1,24 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
-
 metadata:
   name: larix
   annotations:
     traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.tls.certresolver: "myresolver"
     traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-
 spec:
   ingressClassName: traefik
   tls:
     - hosts:
         - example.com # CHANGEME
   rules:
-  - host: example.com # CHANGEME
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: larix
-            port:
-              number: 8080
+    - host: example.com # CHANGEME
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: larix
+                port:
+                  number: 8080

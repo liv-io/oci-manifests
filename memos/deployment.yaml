@@ -1,9 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: memos
-
 spec:
   replicas: 1
   strategy:
@@ -17,29 +15,29 @@ spec:
         app: memos
     spec:
       containers:
-      - name: memos
-        image: memos # CHANGEME
-        imagePullPolicy: IfNotPresent
-        ports:
-        - name: http
-          containerPort: 8081
-          protocol: TCP
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          privileged: false
-          readOnlyRootFilesystem: true
-          runAsNonRoot: true
-          runAsGroup: 10000
-          runAsUser: 10000
-        volumeMounts:
-        - name: db
-          mountPath: /var/local/memos/db
+        - name: memos
+          image: memos # CHANGEME
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8081
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsGroup: 10000
+            runAsUser: 10000
+          volumeMounts:
+            - name: db
+              mountPath: /var/local/memos/db
       imagePullSecrets:
-      - name: registry # CHANGEME
+        - name: registry # CHANGEME
       volumes:
-      - name: db
-        persistentVolumeClaim:
-          claimName: db
+        - name: db
+          persistentVolumeClaim:
+            claimName: db

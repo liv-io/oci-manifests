@@ -1,9 +1,7 @@
 apiVersion: apps/v1
 kind: Deployment
-
 metadata:
   name: tink
-
 spec:
   replicas: 1
   strategy:
@@ -17,22 +15,22 @@ spec:
         app: tink
     spec:
       containers:
-      - name: tink
-        image: tink # CHANGEME
-        imagePullPolicy: IfNotPresent
-        ports:
-        - name: http
-          containerPort: 8080
-          protocol: TCP
-        securityContext:
-          allowPrivilegeEscalation: false
-          capabilities:
-            drop:
-            - ALL
-          privileged: false
-          readOnlyRootFilesystem: true
-          runAsNonRoot: true
-          runAsGroup: 10000
-          runAsUser: 10000
+        - name: tink
+          image: tink # CHANGEME
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8080
+              protocol: TCP
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsGroup: 10000
+            runAsUser: 10000
       imagePullSecrets:
-      - name: registry # CHANGEME
+        - name: registry # CHANGEME

@@ -5,7 +5,6 @@ global:
   smtp_auth_username: ""
   smtp_auth_password: ""
   smtp_require_tls: false
-
 route:
   receiver: "username"
   group_by: ['instance', 'alertname']
@@ -16,12 +15,10 @@ route:
     - matchers:
         - severity = "critical"
       receiver: "username"
-
 inhibit_rules:
-  - source_matchers: [ severity = "critical" ]
-    target_matchers: [ severity = "warning" ]
+  - source_matchers: [severity = "critical"]
+    target_matchers: [severity = "warning"]
     equal: ["alertname"]
-
 receivers:
   - name: "username"
     email_configs:

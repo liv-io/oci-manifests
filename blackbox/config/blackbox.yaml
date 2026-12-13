@@ -4,13 +4,11 @@ modules:
     timeout: 5s
     icmp:
       preferred_ip_protocol: "ip4"
-
   tcp_ip4:
     prober: tcp
     timeout: 5s
     tcp:
       preferred_ip_protocol: "ip4"
-
   http_ip4_basic:
     prober: http
     timeout: 5s

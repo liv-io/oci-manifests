@@ -1,26 +1,24 @@
 apiVersion: networking.k8s.io/v1
 kind: Ingress
-
 metadata:
   name: loki
   annotations:
     traefik.ingress.kubernetes.io/router.tls: "true"
     traefik.ingress.kubernetes.io/router.tls.certresolver: "myresolver"
     traefik.ingress.kubernetes.io/router.entrypoints: "websecure"
-
 spec:
   ingressClassName: traefik
   tls:
     - hosts:
         - loki.example.com # CHANGEME
   rules:
-  - host: loki.example.com # CHANGEME
-    http:
-      paths:
-      - path: /
-        pathType: Prefix
-        backend:
-          service:
-            name: loki
-            port:
-              number: 3100
+    - host: loki.example.com # CHANGEME
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: loki
+                port:
+                  number: 3100
