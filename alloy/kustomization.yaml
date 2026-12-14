@@ -8,7 +8,7 @@ resources:
   - ingress.yaml
 images:
   - name: grafana/alloy
-    newTag: v1.22.1
+    newTag: v1.23.0
 configMapGenerator:
   - name: config
     files:
