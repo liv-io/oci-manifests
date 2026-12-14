@@ -29,7 +29,7 @@ OCI manifest for `blockbook`.
 |Name|Type|Version|
 |:---|:---|:---|
 |[blockbook](https://github.com/liv-io/oci-containers/tree/main/blockbook)|Container|`0.6.0-1`|
-|[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.37`|
+|[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.39`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.0.0`|
 
 ## Deployment

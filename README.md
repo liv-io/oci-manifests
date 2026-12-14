@@ -47,7 +47,7 @@
 
   images:
     - name: rancher/local-path-provisioner
-      newTag: v0.0.37
+      newTag: v0.0.39
 
   patches:
     - target:

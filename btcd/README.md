@@ -28,7 +28,7 @@ OCI manifest for `btcd`.
 |Name|Type|Version|
 |:---|:---|:---|
 |[btcd](https://github.com/liv-io/oci-containers/tree/main/btcd)|Container|`0.26.2-2`|
-|[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.37`|
+|[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.39`|
 
 ## Deployment
 
