@@ -90,8 +90,8 @@
   kind: Kustomization
 
   resources:
-    - https://raw.githubusercontent.com/traefik/traefik/refs/tags/v3.7.14/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
-    - https://raw.githubusercontent.com/traefik/traefik/v3.7.14/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
+    - https://raw.githubusercontent.com/traefik/traefik/refs/tags/v3.8.2/docs/content/reference/dynamic-configuration/kubernetes-crd-definition-v1.yml
+    - https://raw.githubusercontent.com/traefik/traefik/v3.8.2/docs/content/reference/dynamic-configuration/kubernetes-crd-rbac.yml
     - git@github.com:liv-io/oci-manifests.git//traefik?ref=main
 
   configMapGenerator:
