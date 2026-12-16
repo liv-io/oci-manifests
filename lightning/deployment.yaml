@@ -33,7 +33,7 @@ spec:
             - name: BITCOIN_RPCPASSWORD # CHANGEME
               valueFrom:
                 secretKeyRef:
-                  name: lightning-secrets
+                  name: lightning
                   key: BITCOIND_RPCPASS
             - name: BITCOIN_RPCPORT
               value: "8332"

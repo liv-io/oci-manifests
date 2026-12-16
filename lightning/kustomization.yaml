@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 mmages:
   - name: lightning # CHANGEME
-    newTag: 26.12-1
+    newTag: 26.12.1-1
