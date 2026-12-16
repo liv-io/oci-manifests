@@ -69,7 +69,7 @@ OCI manifest for `lightning`.
 
 - Define lightning secrets
   ```
-  kubectl create secret generic lightning-secrets --namespace=lightning --from-literal=BITCOIN_RPCPASSWORD="U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev" --dry-run=client -o yaml | kubectl apply -f -
+  kubectl create secret generic lightning --namespace=lightning --from-literal=BITCOIN_RPCPASSWORD="U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev" --dry-run=client -o yaml | kubectl apply -f -
   ```
 
 ### Infra
