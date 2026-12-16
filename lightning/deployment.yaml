@@ -1,0 +1,64 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: lightning
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: lightning
+  template:
+    metadata:
+      labels:
+        app: lightning
+    spec:
+      containers:
+        - name: lightning
+          image: lightning # CHANGEME
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: network
+              containerPort: 9735
+              protocol: TCP
+            - name: rest
+              containerPort: 3010
+              protocol: TCP
+          env:
+            - name: BIND_ADDR
+              value: "0.0.0.0:9735"
+            - name: BITCOIN_RPCCONNECT # CHANGEME
+              value: "ext.btc"
+            - name: BITCOIN_RPCPASSWORD # CHANGEME
+              valueFrom:
+                secretKeyRef:
+                  name: lightning-secrets
+                  key: BITCOIND_RPCPASS
+            - name: BITCOIN_RPCPORT
+              value: "8332"
+            - name: BITCOIN_RPCUSER # CHANGEME
+              value: "satoshi"
+            - name: CLNREST_HOST # CHANGEME
+              value: "0.0.0.0"
+            - name: CLNREST_PORT # CHANGEME
+              value: "3010"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsGroup: 10000
+            runAsUser: 10000
+          volumeMounts:
+            - name: data
+              mountPath: /var/local/lightning/data
+      imagePullSecrets:
+        - name: registry # CHANGEME
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data
