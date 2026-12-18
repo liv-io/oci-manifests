@@ -27,7 +27,7 @@ OCI manifest for `btcd`.
 
 |Name|Type|Version|
 |:---|:---|:---|
-|[btcd](https://github.com/liv-io/oci-containers/tree/main/btcd)|Container|`0.26.2-2`|
+|[btcd](https://github.com/liv-io/oci-containers/tree/main/btcd)|Container|`0.28.0-1`|
 |[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.39`|
 
 ## Deployment
@@ -67,7 +67,7 @@ OCI manifest for `btcd`.
 
 - Define btcd secrets
   ```
-  kubectl create secret generic btcd-secrets --namespace=btcd --from-literal=RPCPASS='U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev'
+  kubectl create secret generic btcd --namespace=btcd --from-literal=RPCPASS='U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev'
   ```
 
 ### Infra

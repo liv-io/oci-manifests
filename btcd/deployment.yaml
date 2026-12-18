@@ -30,10 +30,10 @@ spec:
               value: "0.0.0.0:8333"
             - name: RPCLISTEN
               value: "0.0.0.0:8334"
-            - name: RPCPASS
+            - name: RPCPASS # CHANGEME
               valueFrom:
                 secretKeyRef:
-                  name: btcd-secrets
+                  name: btcd
                   key: RPCPASS
             - name: RPCUSER
               value: "satoshi"

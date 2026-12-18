@@ -7,4 +7,4 @@ resources:
   - deployment.yaml
 images:
   - name: btcd # CHANGEME
-    newTag: 0.27.0-1
+    newTag: 0.28.0-1
