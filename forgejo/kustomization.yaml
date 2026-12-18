@@ -9,4 +9,4 @@ resources:
   - mariadb-service.yaml
 images:
   - name: forgejo # CHANGEME
-    newTag: 17.0.3-1
+    newTag: 17.0.4-1
