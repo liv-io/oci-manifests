@@ -9,4 +9,4 @@ resources:
   - servers-transport.yaml
 images:
   - name: lnd # CHANGEME
-    newTag: 0.21.8-beta
+    newTag: 0.22.0-beta-1

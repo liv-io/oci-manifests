@@ -28,7 +28,7 @@ OCI manifest for `lnd`.
 
 |Name|Type|Version|
 |:---|:---|:---|
-|[lnd](https://github.com/liv-io/oci-containers/tree/main/lnd)|Container|`0.21.8-beta-1`|
+|[lnd](https://github.com/liv-io/oci-containers/tree/main/lnd)|Container|`0.22.0-beta-1`|
 |[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.39`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.3.0`|
 
@@ -69,7 +69,7 @@ OCI manifest for `lnd`.
 
 - Define lnd secrets
   ```
-  kubectl create secret generic lnd-secrets --namespace=lnd --from-literal=BITCOIND_RPCPASS="U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev" --from-literal=WALLET_PASSWORD='F3s+rpgwwRukPmf,rtNAPpqdMAVRMV,c' --dry-run=client -o yaml | kubectl apply -f -
+  kubectl create secret generic lnd --namespace=lnd --from-literal=BITCOIND_RPCPASS="U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev" --from-literal=WALLET_PASSWORD='F3s+rpgwwRukPmf,rtNAPpqdMAVRMV,c' --dry-run=client -o yaml | kubectl apply -f -
   ```
 
 ### Infra

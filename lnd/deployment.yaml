@@ -27,11 +27,11 @@ spec:
               protocol: TCP
           env:
             - name: BITCOIND_RPCHOST # CHANGEME
-              value: "ext.btc:18332"
+              value: "ext.btc:8332"
             - name: BITCOIND_RPCPASS # CHANGEME
               valueFrom:
                 secretKeyRef:
-                  name: lnd-secrets
+                  name: lnd
                   key: BITCOIND_RPCPASS
             - name: BITCOIND_RPCUSER # CHANGEME
               value: "satoshi"
@@ -46,7 +46,7 @@ spec:
             - name: WALLET_PASSWORD # CHANGEME
               valueFrom:
                 secretKeyRef:
-                  name: lnd-secrets
+                  name: lnd
                   key: WALLET_PASSWORD
           securityContext:
             allowPrivilegeEscalation: false
