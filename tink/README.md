@@ -27,7 +27,7 @@ OCI manifest for `tink`.
 
 |Name|Type|Version|
 |:---|:---|:---|
-|[tink](https://github.com/liv-io/tink)|Container|`0.1.12`|
+|[tink](https://github.com/liv-io/tink)|Container|`0.1.13`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.3.0`|
 
 ## Deployment
