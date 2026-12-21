@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: step-ca
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: step-ca
+  template:
+    metadata:
+      labels:
+        app: step-ca
+    spec:
+      containers:
+        - name: step-ca
+          image: step-ca # CHANGEME
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: https
+              hostPort: 443
+              containerPort: 1443
+              protocol: TCP
+          env:
+            - name: ALLOW_DNS # CHANGEME
+              value: 'example.com, *.example.com'
+            - name: ALLOW_EMAIL # CHANGEME
+              value: '@example.com'
+            - name: COMMON_NAME # CHANGEME
+              value: 'Example CA'
+            - name: DNS_NAMES # CHANGEME
+              value: 'ca.example.com'
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsGroup: 10000
+            runAsUser: 10000
+          volumeMounts:
+            - name: data
+              mountPath: /var/local/step-ca/data
+      imagePullSecrets:
+        - name: registry # CHANGEME
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data

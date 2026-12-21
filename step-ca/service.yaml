@@ -1,0 +1,13 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: step-ca
+spec:
+  type: LoadBalancer
+  ports:
+    - name: https
+      port: 443
+      targetPort: 1443
+      protocol: TCP
+  selector:
+    app: step-ca
