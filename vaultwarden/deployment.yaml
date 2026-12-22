@@ -1,0 +1,58 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: vaultwarden
+spec:
+  replicas: 1
+  strategy:
+    type: Recreate
+  selector:
+    matchLabels:
+      app: vaultwarden
+  template:
+    metadata:
+      labels:
+        app: vaultwarden
+    spec:
+      containers:
+        - name: vaultwarden
+          image: vaultwarden # CHANGEME
+          imagePullPolicy: IfNotPresent
+          ports:
+            - name: http
+              containerPort: 8000
+              protocol: TCP
+          env:
+            - name: DOMAIN # CHANGEME
+              value: "https://vault.example.com"
+            - name: SIGNUPS_ALLOWED # CHANGEME
+              value: "false"
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop:
+                - ALL
+            privileged: false
+            readOnlyRootFilesystem: true
+            runAsNonRoot: true
+            runAsGroup: 10000
+            runAsUser: 10000
+          volumeMounts:
+            - name: data
+              mountPath: /var/local/vaultwarden/data
+            - name: db
+              mountPath: /var/local/vaultwarden/db
+            - name: tmp
+              mountPath: /var/local/vaultwarden/tmp
+      imagePullSecrets:
+        - name: registry # CHANGEME
+      volumes:
+        - name: data
+          persistentVolumeClaim:
+            claimName: data
+        - name: db
+          persistentVolumeClaim:
+            claimName: db
+        - name: tmp
+          emptyDir:
+            sizeLimit: 128Mi
