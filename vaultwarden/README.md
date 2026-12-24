@@ -29,7 +29,7 @@ OCI manifest for `vaultwarden`.
 |:---|:---|:---|
 |[local-path-provisioner](https://github.com/rancher/local-path-provisioner)|Kustomize|`0.0.39`|
 |[traefik-helm-chart](https://github.com/traefik/traefik-helm-chart)|Helm|`43.3.0`|
-|[vaultwarden](https://github.com/liv-io/oci-containers/tree/main/vaultwarden)|Container|`1.38.0-1`|
+|[vaultwarden](https://github.com/liv-io/oci-containers/tree/main/vaultwarden)|Container|`1.38.0-2`|
 
 ## Deployment
 

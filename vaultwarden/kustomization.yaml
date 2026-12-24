@@ -8,4 +8,4 @@ resources:
   - ingress.yaml
 images:
   - name: vaultwarden # CHANGEME
-    newTag: 1.38.0-1
+    newTag: 1.38.0-2
