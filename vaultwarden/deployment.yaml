@@ -25,7 +25,7 @@ spec:
           env:
             - name: DOMAIN # CHANGEME
               value: "https://vault.example.com"
-            - name: SIGNUPS_ALLOWED # CHANGEME
+            - name: INVITATIONS_ALLOWED # CHANGEME
               value: "false"
           securityContext:
             allowPrivilegeEscalation: false
