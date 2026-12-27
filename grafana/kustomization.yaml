@@ -8,7 +8,7 @@ resources:
   - ingress.yaml
 images:
   - name: grafana/grafana
-    newTag: 13.4.0-slim
+    newTag: 13.4.1-slim
 configMapGenerator:
   - name: datasources
     files:
