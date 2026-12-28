@@ -69,7 +69,7 @@ OCI manifest for `blockbook`.
 
 - Define blockbook secrets
   ```
-  kubectl create secret generic blockbook-secrets --namespace=blockbook --from-literal=RPCPASS='U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev'
+  kubectl create secret generic blockbook --namespace=blockbook --from-literal=RPCPASS='U-JL.FNdKEU9Vkc-g9AjLk9rrAH.svev'
   ```
 
 ### Infra
