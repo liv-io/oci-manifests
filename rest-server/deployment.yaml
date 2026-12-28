@@ -26,7 +26,7 @@ spec:
             - name: AUTH # CHANGEME
               valueFrom:
                 secretKeyRef:
-                  name: rest-server-secrets
+                  name: rest-server
                   key: AUTH
           securityContext:
             allowPrivilegeEscalation: false
