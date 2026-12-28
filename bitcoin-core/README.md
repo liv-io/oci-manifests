@@ -67,7 +67,7 @@ OCI manifest for `bitcoin-core`.
 
 - Define bitcoin-core secrets
   ```
-  kubectl -n bitcoin-core create secret generic bitcoin-core-secrets --from-literal=RPCAUTH='satoshi:d1eba766ee04c4920d14c63c5706981d$ea702a2c26661fde4096a1542efeb82406ea538ea2487b11d2d4f58d4e96c199'
+  kubectl -n bitcoin-core create secret generic bitcoin-core --from-literal=RPCAUTH='satoshi:d1eba766ee04c4920d14c63c5706981d$ea702a2c26661fde4096a1542efeb82406ea538ea2487b11d2d4f58d4e96c199'
   ```
 
 ### Infra

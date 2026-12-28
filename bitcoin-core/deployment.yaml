@@ -53,7 +53,7 @@ spec:
             - name: RPCAUTH
               valueFrom:
                 secretKeyRef:
-                  name: bitcoin-core-secrets
+                  name: bitcoin-core
                   key: RPCAUTH
             - name: RPCBIND
               value: "0.0.0.0"
