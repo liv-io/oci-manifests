@@ -7,4 +7,4 @@ resources:
   - deployment.yaml
 images:
   - name: bitcoin-core # CHANGEME
-    newTag: 32.1-1
+    newTag: 32.2-1
